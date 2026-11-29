@@ -103,7 +103,7 @@ The core build recipe is defined in [`third_party_base_libs_project.py`](third_p
 
 ### Version Alignment
 
-The project version (`0.1.1`) is defined both in [`third_party_base_libs_project.py`](third_party_base_libs_project.py) (`create_default_orchestrator(version=...)`) and in [`pyproject.toml`](pyproject.toml) — keep the two aligned when bumping the version.
+The project version (`0.1.2`) is defined both in [`third_party_base_libs_project.py`](third_party_base_libs_project.py) (`create_default_orchestrator(version=...)`) and in [`pyproject.toml`](pyproject.toml) — keep the two aligned when bumping the version.
 
 ### Execution Phases
 
@@ -134,13 +134,13 @@ version below is the one of the installed CMake package.
 |---|---|---|---|---|---|
 | eigen3 | 5.0.1 | [libeigen/eigen](https://gitlab.com/libeigen/eigen) | MPL-2.0 | header-only | `RELEASE` |
 | fmt | 12.2.1 | [fmtlib/fmt](https://github.com/fmtlib/fmt) | MIT | compiled | `DEBUG_RELEASE` |
-| fmt-eigen | 1.0.0 | (no releases; author Yunfan REN) | MIT | header-only | `RELEASE` |
+| fmt-eigen | 1.0.1 | (no releases; author Yunfan REN) | MIT | header-only | `RELEASE` |
 | zstd | 1.6.0 | [facebook/zstd](https://github.com/facebook/zstd) | BSD-3-Clause | compiled (static) | `DEBUG_RELEASE` |
 | cpptrace | 1.0.4 | [jeremy-rifkin/cpptrace](https://github.com/jeremy-rifkin/cpptrace) | MIT | compiled | `DEBUG_RELEASE` |
 | libassert | 2.2.1 | [jeremy-rifkin/libassert](https://github.com/jeremy-rifkin/libassert) | MIT | compiled | `DEBUG_RELEASE` |
 | magic_enum | 0.10.0 | [Neargye/magic_enum](https://github.com/Neargye/magic_enum) | MIT | header-only | `DEBUG_RELEASE` |
 | Catch2 | 3.16.1 | [catchorg/Catch2](https://github.com/catchorg/Catch2) | BSL-1.0 | compiled | `DEBUG_RELEASE` |
-| tclap | 1.0.0 | (SourceForge; version of our own) | MIT | header-only | `RELEASE` |
+| tclap | 1.0.1 | (SourceForge; version of our own) | MIT | header-only | `RELEASE` |
 | NamedType | 1.1.0 | [joboccara/NamedType](https://github.com/joboccara/NamedType) | MIT | header-only | `RELEASE` |
 | tl-optional | 1.1.0 | [TartanLlama/optional](https://github.com/TartanLlama/optional) | CC0-1.0 | header-only | `RELEASE` |
 | tl-expected | 1.3.1 | [TartanLlama/expected](https://github.com/TartanLlama/expected) | CC0-1.0 | header-only | `RELEASE` |
