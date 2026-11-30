@@ -30,7 +30,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
 
     base_target_dir = Path("_csw")
     base_install_dir = base_target_dir / Path("install")
-    cscmake_version = "1.2.0-rc1"
+    cscmake_version = "1.2.0"
 
     # every library by tag: the forks v<upstream>-cs.<n>, the copies of our own their semver (README.md)
     repos: RepoRefBuildPublishConfigDict = {
@@ -44,7 +44,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
         ),
         "libassert": RepoRefBuildPublishConfig("v2.2.1-cs.2", BuildConfig.DEBUG_RELEASE),
         "tclap": RepoRefBuildPublishConfig("v1.0.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "Catch2": RepoRefBuildPublishConfig("main", BuildConfig.DEBUG_RELEASE),
+        "Catch2": RepoRefBuildPublishConfig("v3.16.1-cs.3", BuildConfig.DEBUG_RELEASE),
         "NamedType": RepoRefBuildPublishConfig("v1.1.0", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
         "tl-optional": RepoRefBuildPublishConfig("v1.1.0-cs.2", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
         "tl-expected": RepoRefBuildPublishConfig("v1.3.1-cs.2", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
