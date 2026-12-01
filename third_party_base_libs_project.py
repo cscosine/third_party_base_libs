@@ -30,7 +30,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
 
     base_target_dir = Path("_csw")
     base_install_dir = base_target_dir / Path("install")
-    cscmake_version = "1.2.0"
+    cscmake_version = "1.3.0"
 
     # every library by tag: the forks v<upstream>-cs.<n>, the copies of our own their semver (README.md)
     repos: RepoRefBuildPublishConfigDict = {
@@ -85,7 +85,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
         name="third_party_base_libs",
         # staggered weekly run (UTC), one project at a time in the build-train order (no shared runners)
         schedule=Cron.weekly(DayOfWeek.MON, hour=0, minute=15),
-        version="0.1.2",
+        version="0.1.3",
         base_target_dir=base_target_dir,
         base_install_dir=base_install_dir,
         repo_ref_build_publish_config_dict=repos,
