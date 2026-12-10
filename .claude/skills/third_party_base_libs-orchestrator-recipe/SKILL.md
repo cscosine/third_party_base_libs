@@ -1,93 +1,56 @@
 ---
 name: third_party_base_libs-orchestrator-recipe
 description: >-
-  Manages, audits, and maintains the third_party_base_libs build recipe for third-party
-  C/C++ base libraries powered by csorchestrator. Use when inspecting or updating
-  the base-libraries build pipeline, validating recipe consistency (extra files,
-  versions, and repositories), re-generating the GitHub Actions CI workflow, or
-  running pre-commit and quality checks.
+  Changes and checks the third_party_base_libs recipe (csorchestrator 1.0, its project
+  API): adding or updating a library, its ref, configurations, package kind or
+  dependencies, the build matrix; re-generating the GitHub Actions workflow; running
+  the checks. Use when inspecting or updating the base-libraries build.
 ---
 
-# third_party_base_libs Orchestrator Recipe Management
+# third_party_base_libs recipe
 
 ## Overview
 
-This skill guides the agent in inspecting, auditing consistency, updating, and maintaining the **third_party_base_libs** build recipe. `third_party_base_libs` uses the `csorchestrator` framework to define cross-platform third-party base-library build pipelines in Python and generate corresponding GitHub Actions CI workflows.
+[`third_party_base_libs_project.py`](../../../third_party_base_libs_project.py) is the recipe: csorchestrator 1.0's
+project API (`csorchestrator.api.project`). Each library is one line:
+
+```python
+fmt = p.repo("fmt", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
+p.repo("spdlog", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(fmt).publish()
+headers("NamedType")  # header-only: built in release, published as its headers
+```
+
+csCMake is a repository checked out in `csCMake/` (`folder=cscmake.FOLDER`), not built. The variants are
+`_variants()`. The release (archives, manifest, GitHub release) is not part of this branch yet.
 
 ## Dependencies
 
-- **Python**: `>= 3.11` in active `.venv`
-- **csorchestrator**: Available as an editable package in the local environment
-- **Tools**: `pre-commit`, `ruff`, `mypy`, `pytest`
+- Python 3.11 or newer, `./setup.sh` (csorchestrator of the version of `.copier-answers.yml`), `.venv` active.
 
-## Quick Start
-
-To audit recipe consistency and re-generate the GitHub Actions CI workflow:
+## Commands
 
 ```bash
-# 1. Re-generate GitHub Actions workflow from third_party_base_libs_project.py
-./third_party_base_libs_project.py generate-github-workflow
-
-# 2. Run quality checks and ensure git hygiene
-pre-commit run --all-files
+csorchestrator --recipe third_party_base_libs_project.py describe              # what each step does
+csorchestrator --recipe third_party_base_libs_project.py generate github       # the workflow, after a change
+pre-commit run --all-files                                                       # also checks the workflow is current
 ```
 
-## Workflow
+## Changing the recipe
 
-Follow these steps when interacting with or modifying the `third_party_base_libs` build recipe:
+1. A library: its line in `create_recipe()`, with its configurations (`CsCMake(RELEASE)` for a header-only one,
+   `CsCMake(DEBUG, RELEASE)` for a compiled one), its package (`publish()`, `publish(Package.HEADERS)`) and what it
+   `depends_on` (the libraries of this recipe its CMake package finds). A mistake (a dependency not built, a cycle) is
+   an error before the run.
+2. Regenerate the workflow (`generate github`); review `git diff .github/workflows/third_party_base_libs.yml`.
+3. Update [`README.md`](../../../README.md): the included-libraries table, the dependency graph, the build matrix.
+4. `pre-commit run --all-files`.
 
-### 1. Recipe & Consistency Audit
-Inspect the core configuration files before making changes or upon request:
-- [`third_party_base_libs_project.py`](../../../third_party_base_libs_project.py): Core pipeline definition, version, and repository list.
-- [`pyproject.toml`](../../../pyproject.toml): Project metadata and versioning.
-- [`third_party_base_libs_config.py`](../../../third_party_base_libs_config.py): shipped to the consumers (`additional_files_list`): `auto_install_csorchestrator_managed_libraries()`, the entry point their recipes call.
-- [`tests/`](../../../tests): The tests of the recipe.
+## Local runs
 
-**Verification Checklist (Strict Fail-Loud Policy):**
-- **Extra Files**: Check every path passed to `additional_files_list` in `create_default_orchestrator()` (e.g. `Path("third_party_base_libs_config.py")`). Verify that every referenced file exists on disk.
-- **Version Alignment**: Verify that `version` in `third_party_base_libs_project.py` (e.g. `0.1.0`) aligns with `version` in `pyproject.toml` and artifact package names (`third_party_base_libs-<version>-...`).
-- **Repository List**: Verify that every repository in `repos` is a known csorchestrator-supported repo and that its `BuildConfig` (`RELEASE`, `DEBUG_RELEASE`, or `None` for checkout-only repos like `csCMake`) matches the repository's intended configuration.
-- **SDK Vendoring**: `csorchestratorsdk/portable/` is autogenerated from `csorchestrator`; do not edit manually. If it needs updating, re-export it from `csorchestrator`.
+A full local run builds every library in every variant of the recipe, most of which this host cannot run: run what
+the host can (a profile keeping its variants, `describe -p <profile>` first), or rely on the workflow.
 
-> [!IMPORTANT]
-> If any consistency check fails (missing extra file, mismatched version, unknown repository), **fail loudly**. Report the exact discrepancies to the user for guidance rather than silently continuing or guessing.
+## Common mistakes
 
-### 2. Local Execution Policy (Build Guard)
-- **DO NOT run full local builds of all base libraries** (e.g., executing all phases of `./third_party_base_libs_project.py` locally). Building every library on the full matrix requires significant time, disk space, and RAM.
-- Only run unit tests (`pytest`) or dry-run validation when checking local configuration logic.
-
-### 3. CI Workflow Re-generation
-Whenever `third_party_base_libs_project.py`, the repository list, or execution phases are modified, re-generate the GitHub Actions workflow:
-
-```bash
-./third_party_base_libs_project.py generate-github-workflow
-```
-
-- Verify that [`.github/workflows/third_party_base_libs.yml`](../../../.github/workflows/third_party_base_libs.yml) has been updated with the modified phases and matrix.
-- Inspect the git diff using `git diff .github/workflows/third_party_base_libs.yml` to ensure changes match expectations.
-
-### 4. Code Quality & Pre-commit Verification
-Before concluding any changes, run the repository's validation hooks:
-
-```bash
-pre-commit run --all-files
-```
-
-If hooks report formatting errors or auto-fix lines:
-1. Review the modified files.
-2. Re-run `pre-commit run --all-files` to ensure all checks pass cleanly (`Passed`).
-
-### 5. Documentation Synchronization
-If recipe arguments, version, or repository configurations were updated:
-- Update [`README.md`](../../../README.md) to keep the included-libraries table, build matrix, and command instructions accurate.
-
-## Rate Limiting
-
-Not applicable. This skill operates entirely on local filesystem artifacts, repository tools, and git workflows.
-
-## Common Mistakes
-
-1. **Attempting a full local build**: Running `./third_party_base_libs_project.py` without understanding that it will attempt to download and build all base libraries. Full builds are meant for CI runners or dedicated build machines.
-2. **Forgetting to re-generate the workflow**: Modifying `third_party_base_libs_project.py` without running `./third_party_base_libs_project.py generate-github-workflow`, leaving `.github/workflows/third_party_base_libs.yml` out of sync with the Python recipe.
-3. **Missing extra files in release**: Adding a file to `additional_files_list` in `third_party_base_libs_project.py` that does not exist or has a typo in its relative path, causing release packaging jobs to fail in CI.
-4. **Version mismatch**: Updating `version` in `third_party_base_libs_project.py` without updating `pyproject.toml` or the artifact names (`third_party_base_libs-<version>-...`).
+1. Changing the recipe without regenerating the workflow (the pre-commit hook fails).
+2. A library whose CMake package finds another one without `depends_on`: built before it, its configure fails.

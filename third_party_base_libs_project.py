@@ -1,110 +1,77 @@
 #!/usr/bin/env python3
-import sys
-from collections.abc import Sequence
-from pathlib import Path
+"""third_party_base_libs on csorchestrator 1.0 (branch ``feature/csorchestrator-1.0``): the third-party base libraries
+built for every platform, checked out and built (the release comes with csorchestrator's release store).
 
-from csorchestrator.application.cli.cli import orchestrator_main_with_default_run
-from csorchestrator.application.factory.factory import (
-    OptionalOrchestratorWithReport,
-)
-from csorchestrator.application.recipes.create_orchestrator import (
-    create_default_orchestrator_and_default_checkout_build_upload,
-)
-from csorchestrator.application.recipes.cscmake_release import create_cscmake_release_archive
-from csorchestrator.application.recipes.repos_config import (
-    RepoRefBuildPublishConfig,
-    RepoRefBuildPublishConfigDict,
-)
-from csorchestrator.domain.orchestrator.workflow_config import Cron, DayOfWeek
-from csorchestrator.foundation.core.report import Report
-from csorchestrator.frontend.cscmake_presets.supported_variants import (
-    BuildConfig,
-    get_context_list_linux,
-    get_context_list_macos,
-)
-from csorchestrator.portable.release_manifest import PublishPackageMode
+    csorchestrator --recipe third_party_base_libs_project.py describe
+    csorchestrator --recipe third_party_base_libs_project.py generate github
+"""
+
+from csorchestrator.api.project import Project
+from csorchestrator.api.recipe import Recipe
+from csorchestrator.domain.package import Package
+from csorchestrator.domain.platform import Architecture, Compiler, Generator, Host, OsVersion
+from csorchestrator.domain.scope import Variant
+from csorchestrator.toolbox import cscmake
+from csorchestrator.toolbox.cscmake import DEBUG, RELEASE, CsCMake
+
+GIT = "https://github.com/cscosine"
+CSCMAKE_REF = "v1.4.0-rc1"
+"""The first csCMake with the ``src`` layout."""
+BRANCH = "feature/csorchestrator-1.0"
+"""The libraries on csCMake's ``src`` layout: a branch of each until the move to 1.0 is released, then their tags."""
 
 
-def create_orchestrator() -> OptionalOrchestratorWithReport:
-    report = Report()
-
-    base_target_dir = Path("_csw")
-    base_install_dir = base_target_dir / Path("install")
-    cscmake_version = "1.3.0"
-
-    # every library by tag: the forks v<upstream>-cs.<n>, the copies of our own their semver (README.md)
-    repos: RepoRefBuildPublishConfigDict = {
-        "eigen3": RepoRefBuildPublishConfig("v5.0.1-cs.2", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "fmt": RepoRefBuildPublishConfig("v12.2.1-cs.2", BuildConfig.DEBUG_RELEASE),
-        "fmt-eigen": RepoRefBuildPublishConfig("v1.0.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "zstd": RepoRefBuildPublishConfig("v1.6.0-cs.1", BuildConfig.DEBUG_RELEASE),
-        "cpptrace": RepoRefBuildPublishConfig("v1.0.4-cs.3", BuildConfig.DEBUG_RELEASE),
-        "magic_enum": RepoRefBuildPublishConfig(
-            "v0.10.0-cs.1", BuildConfig.DEBUG_RELEASE, PublishPackageMode.HEADERS_ONLY
-        ),
-        "libassert": RepoRefBuildPublishConfig("v2.2.1-cs.2", BuildConfig.DEBUG_RELEASE),
-        "tclap": RepoRefBuildPublishConfig("v1.0.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "Catch2": RepoRefBuildPublishConfig("v3.16.1-cs.3", BuildConfig.DEBUG_RELEASE),
-        "NamedType": RepoRefBuildPublishConfig("v1.1.0", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "tl-optional": RepoRefBuildPublishConfig("v1.1.0-cs.2", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "tl-expected": RepoRefBuildPublishConfig("v1.3.1-cs.2", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "nlohmann_json": RepoRefBuildPublishConfig(
-            "v3.12.0-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY
-        ),
-        "tomlplusplus": RepoRefBuildPublishConfig("v3.5.1-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "CLI11": RepoRefBuildPublishConfig("v2.7.2-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "concurrentqueue": RepoRefBuildPublishConfig(
-            "v1.0.5-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY
-        ),
-        "unordered_dense": RepoRefBuildPublishConfig(
-            "v5.3.3-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY
-        ),
-        "nanobench": RepoRefBuildPublishConfig("v4.6.0-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "spdlog": RepoRefBuildPublishConfig("v1.17.0-cs.1", BuildConfig.DEBUG_RELEASE),
-        "tracy": RepoRefBuildPublishConfig("v0.15.0-cs.1", BuildConfig.DEBUG_RELEASE),
-        "nanobind": RepoRefBuildPublishConfig("v3.1.0-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "stb": RepoRefBuildPublishConfig("v1.0.0", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-        "bitsery": RepoRefBuildPublishConfig("v5.2.5-cs.1", BuildConfig.RELEASE, PublishPackageMode.HEADERS_ONLY),
-    }
-
-    # on top of the default matrix (Ubuntu 22.04 / 24.04, Windows 10): Ubuntu 26.04 (as 22.04 / 24.04) and macOS
-    # (arm64, Apple Clang; Ninja Multi-Config and Xcode)
-    additional_matrix = (
-        get_context_list_linux("ubuntu26.04") + get_context_list_macos("macos15") + get_context_list_macos("macos26")
+def _variants() -> tuple[Variant, ...]:
+    """Ubuntu 22.04 / 24.04 / 26.04 (x64: Ninja Multi-Config, arm64: Ninja; gcc and clang), Windows (Visual Studio
+    2022 and 2026; MSVC and clang-cl), macOS 15 / 26 (arm64, Apple Clang; Ninja Multi-Config and Xcode)."""
+    linux = tuple(
+        cscmake.variant(Host.LINUX, os_version, architecture, compiler, generator)
+        for os_version in (OsVersion.UBUNTU_22_04, OsVersion.UBUNTU_24_04, OsVersion.UBUNTU_26_04)
+        for architecture, generator in (
+            (Architecture.X64, Generator.NINJA_MULTI_CONFIG),
+            (Architecture.ARM64, Generator.NINJA),
+        )
+        for compiler in (Compiler.GCC, Compiler.CLANG)
     )
-
-    dependencies: dict[str, set[str]] = {
-        "fmt-eigen": {"eigen3", "fmt"},
-        "libassert": {"cpptrace"},
-        "cpptrace": {"zstd"},
-        "spdlog": {"fmt"},
-        "CLI11": {"Catch2"},
-    }
-
-    o = create_default_orchestrator_and_default_checkout_build_upload(
-        name="third_party_base_libs",
-        # staggered weekly run (UTC), one project at a time in the build-train order (no shared runners)
-        schedule=Cron.weekly(DayOfWeek.MON, hour=0, minute=15),
-        version="0.1.4",
-        base_target_dir=base_target_dir,
-        base_install_dir=base_install_dir,
-        repo_ref_build_publish_config_dict=repos,
-        additional_files_list=[
-            Path("third_party_base_libs_config.py"),
-        ],
-        repo_dependencies_dict=dependencies,
-        repo_dependencies_dev_dict={},
-        additional_matrix_list=additional_matrix,
-        release_archive_list=[create_cscmake_release_archive(cscmake_version)],
+    windows = tuple(
+        cscmake.variant(Host.WINDOWS, OsVersion.WINDOWS_10, Architecture.X64, compiler, generator)
+        for compiler in (Compiler.MSVC, Compiler.MSVC_CLANG)
+        for generator in (Generator.VISUAL_STUDIO_2022, Generator.VISUAL_STUDIO_2026)
     )
+    macos = tuple(
+        cscmake.variant(Host.MACOS, os_version, Architecture.ARM64, Compiler.APPLE_CLANG, generator)
+        for os_version in (OsVersion.MACOS_15, OsVersion.MACOS_26)
+        for generator in (Generator.NINJA_MULTI_CONFIG, Generator.XCODE)
+    )
+    return (*linux, *windows, *macos)
 
-    return OptionalOrchestratorWithReport.create_result_and_report(o, report)
 
+def create_recipe() -> Recipe:
+    p = Project("third_party_base_libs", variants=_variants(), git=GIT, depth=1)
+    p.repo("csCMake", ref=CSCMAKE_REF, folder=cscmake.FOLDER)
 
-def main(argv: Sequence[str] | None = None) -> int:
-    script_path = str(Path(__file__).resolve())
-    return orchestrator_main_with_default_run(script_path, argv)
+    def headers(name: str) -> None:
+        """A header-only library: built in release, published as its headers."""
+        p.repo(name, ref=BRANCH).build(CsCMake(RELEASE)).publish(Package.HEADERS)
 
-
-if __name__ == "__main__":
-    sys.exit(main())
+    eigen3 = p.repo("eigen3", ref=BRANCH).build(CsCMake(RELEASE)).publish(Package.HEADERS)
+    fmt = p.repo("fmt", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
+    p.repo("fmt-eigen", ref=BRANCH).build(CsCMake(RELEASE)).depends_on(eigen3, fmt).publish(Package.HEADERS)
+    zstd = p.repo("zstd", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
+    cpptrace = p.repo("cpptrace", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(zstd).publish()
+    p.repo("magic_enum", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish(Package.HEADERS)
+    p.repo("libassert", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(cpptrace).publish()
+    catch2 = p.repo("Catch2", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
+    headers("NamedType")
+    # Catch2: for its tests (a test dependency, ``test_depends_on`` later)
+    p.repo("tl-expected", ref=BRANCH).build(CsCMake(RELEASE)).depends_on(catch2).publish(Package.HEADERS)
+    for name in ("nlohmann_json", "tomlplusplus"):
+        headers(name)
+    p.repo("CLI11", ref=BRANCH).build(CsCMake(RELEASE)).depends_on(catch2).publish(Package.HEADERS)  # its tests
+    for name in ("concurrentqueue", "unordered_dense", "nanobench"):
+        headers(name)
+    p.repo("spdlog", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(fmt).publish()
+    p.repo("tracy", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
+    for name in ("nanobind", "stb", "bitsery"):
+        headers(name)
+    return p.recipe()

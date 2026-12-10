@@ -30,3 +30,8 @@ there, then `copier update --defaults`; never edit its parts here):
 ## third_party_base_libs
 
 Eigen, fmt, cpptrace, libassert, magic_enum, Catch2, ... built for every platform
+
+On this branch (`feature/csorchestrator-1.0`) the recipe is csorchestrator 1.0's (the template block above still shows
+0.1.x's commands): `csorchestrator --recipe third_party_base_libs_project.py describe`, `... generate github` after a
+change (a pre-commit hook checks it). The recipe and its workflow: the skill
+[third_party_base_libs-orchestrator-recipe](.claude/skills/third_party_base_libs-orchestrator-recipe/SKILL.md).
