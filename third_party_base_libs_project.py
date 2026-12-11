@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """third_party_base_libs on csorchestrator 1.0 (branch ``feature/csorchestrator-1.0``): the third-party base libraries
-built for every platform, checked out and built (the release comes with csorchestrator's release store).
+built for every platform: checked out, built and released (locally, in the workspace's ``release/``; the GitHub
+workflow builds only, until csorchestrator's S3f).
 
     csorchestrator --recipe third_party_base_libs_project.py describe
     csorchestrator --recipe third_party_base_libs_project.py generate github
 """
+
+import tomllib
+from pathlib import Path
 
 from csorchestrator.api.project import Project
 from csorchestrator.api.recipe import Recipe
@@ -15,8 +19,10 @@ from csorchestrator.toolbox import cscmake
 from csorchestrator.toolbox.cscmake import DEBUG, RELEASE, CsCMake
 
 GIT = "https://github.com/cscosine"
-CSCMAKE_REF = "v1.4.0-rc1"
-"""The first csCMake with the ``src`` layout."""
+VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+"""The version of the release: the project's (``pyproject.toml``)."""
+CSCMAKE_REF = "v1.4.0-rc3"
+"""The first csCMake with csCMake in ``<workspace>/src/csCMake`` (its ``src`` layout)."""
 BRANCH = "feature/csorchestrator-1.0"
 """The libraries on csCMake's ``src`` layout: a branch of each until the move to 1.0 is released, then their tags."""
 
@@ -47,8 +53,8 @@ def _variants() -> tuple[Variant, ...]:
 
 
 def create_recipe() -> Recipe:
-    p = Project("third_party_base_libs", variants=_variants(), git=GIT, depth=1)
-    p.repo("csCMake", ref=CSCMAKE_REF, folder=cscmake.FOLDER)
+    p = Project("third_party_base_libs", variants=_variants(), git=GIT, depth=1, version=VERSION)
+    p.repo("csCMake", ref=CSCMAKE_REF)
 
     def headers(name: str) -> None:
         """A header-only library: built in release, published as its headers."""
