@@ -77,851 +77,846 @@ jobs:
             runner: windows-2025-vs2026
             multi_config: true
     steps:
-      - name: csCMake v1.4.0-rc3
+      - name: Checkout csCMake (v1.4.0-rc3)
         uses: actions/checkout@v6
         with:
           repository: cscosine/csCMake
           ref: v1.4.0-rc3
           path: _csw/src/csCMake
           fetch-depth: "1"
-      - name: eigen3 feature/csorchestrator-1.0
+      - name: Checkout eigen3 (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/eigen3
           ref: feature/csorchestrator-1.0
           path: _csw/src/eigen3
           fetch-depth: "1"
-      - name: fmt feature/csorchestrator-1.0
+      - name: Checkout fmt (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/fmt
           ref: feature/csorchestrator-1.0
           path: _csw/src/fmt
           fetch-depth: "1"
-      - name: fmt-eigen feature/csorchestrator-1.0
+      - name: Checkout fmt-eigen (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/fmt-eigen
           ref: feature/csorchestrator-1.0
           path: _csw/src/fmt-eigen
           fetch-depth: "1"
-      - name: zstd feature/csorchestrator-1.0
+      - name: Checkout zstd (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/zstd
           ref: feature/csorchestrator-1.0
           path: _csw/src/zstd
           fetch-depth: "1"
-      - name: cpptrace feature/csorchestrator-1.0
+      - name: Checkout cpptrace (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/cpptrace
           ref: feature/csorchestrator-1.0
           path: _csw/src/cpptrace
           fetch-depth: "1"
-      - name: magic_enum feature/csorchestrator-1.0
+      - name: Checkout magic_enum (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/magic_enum
           ref: feature/csorchestrator-1.0
           path: _csw/src/magic_enum
           fetch-depth: "1"
-      - name: libassert feature/csorchestrator-1.0
+      - name: Checkout libassert (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/libassert
           ref: feature/csorchestrator-1.0
           path: _csw/src/libassert
           fetch-depth: "1"
-      - name: Catch2 feature/csorchestrator-1.0
+      - name: Checkout Catch2 (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/Catch2
           ref: feature/csorchestrator-1.0
           path: _csw/src/Catch2
           fetch-depth: "1"
-      - name: NamedType feature/csorchestrator-1.0
+      - name: Checkout NamedType (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/NamedType
           ref: feature/csorchestrator-1.0
           path: _csw/src/NamedType
           fetch-depth: "1"
-      - name: tl-expected feature/csorchestrator-1.0
+      - name: Checkout tl-expected (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/tl-expected
           ref: feature/csorchestrator-1.0
           path: _csw/src/tl-expected
           fetch-depth: "1"
-      - name: nlohmann_json feature/csorchestrator-1.0
+      - name: Checkout nlohmann_json (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/nlohmann_json
           ref: feature/csorchestrator-1.0
           path: _csw/src/nlohmann_json
           fetch-depth: "1"
-      - name: tomlplusplus feature/csorchestrator-1.0
+      - name: Checkout tomlplusplus (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/tomlplusplus
           ref: feature/csorchestrator-1.0
           path: _csw/src/tomlplusplus
           fetch-depth: "1"
-      - name: CLI11 feature/csorchestrator-1.0
+      - name: Checkout CLI11 (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/CLI11
           ref: feature/csorchestrator-1.0
           path: _csw/src/CLI11
           fetch-depth: "1"
-      - name: concurrentqueue feature/csorchestrator-1.0
+      - name: Checkout concurrentqueue (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/concurrentqueue
           ref: feature/csorchestrator-1.0
           path: _csw/src/concurrentqueue
           fetch-depth: "1"
-      - name: unordered_dense feature/csorchestrator-1.0
+      - name: Checkout unordered_dense (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/unordered_dense
           ref: feature/csorchestrator-1.0
           path: _csw/src/unordered_dense
           fetch-depth: "1"
-      - name: nanobench feature/csorchestrator-1.0
+      - name: Checkout nanobench (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/nanobench
           ref: feature/csorchestrator-1.0
           path: _csw/src/nanobench
           fetch-depth: "1"
-      - name: spdlog feature/csorchestrator-1.0
+      - name: Checkout spdlog (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/spdlog
           ref: feature/csorchestrator-1.0
           path: _csw/src/spdlog
           fetch-depth: "1"
-      - name: tracy feature/csorchestrator-1.0
+      - name: Checkout tracy (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/tracy
           ref: feature/csorchestrator-1.0
           path: _csw/src/tracy
           fetch-depth: "1"
-      - name: nanobind feature/csorchestrator-1.0
+      - name: Checkout nanobind (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/nanobind
           ref: feature/csorchestrator-1.0
           path: _csw/src/nanobind
           fetch-depth: "1"
-      - name: stb feature/csorchestrator-1.0
+      - name: Checkout stb (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/stb
           ref: feature/csorchestrator-1.0
           path: _csw/src/stb
           fetch-depth: "1"
-      - name: bitsery feature/csorchestrator-1.0
+      - name: Checkout bitsery (feature/csorchestrator-1.0)
         uses: actions/checkout@v6
         with:
           repository: cscosine/bitsery
           ref: feature/csorchestrator-1.0
           path: _csw/src/bitsery
           fetch-depth: "1"
-      - name: "build/eigen3: configure"
+      - name: "eigen3: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/eigen3
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/eigen3: configure release"
+      - name: "eigen3: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/eigen3
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/eigen3: build release"
+      - name: "eigen3: build release"
         shell: bash
         working-directory: _csw/src/eigen3
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/eigen3: install release"
+      - name: "eigen3: install release"
         shell: bash
         working-directory: _csw/src/eigen3
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/eigen3: test release"
+      - name: "eigen3: test release"
         shell: bash
         working-directory: _csw/src/eigen3
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/fmt: configure"
+      - name: "fmt: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/fmt
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/fmt: configure debug"
+      - name: "fmt: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/fmt
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/fmt: configure release"
+      - name: "fmt: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/fmt
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/fmt: build debug"
+      - name: "fmt: build debug"
         shell: bash
         working-directory: _csw/src/fmt
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/fmt: build release"
+      - name: "fmt: build release"
         shell: bash
         working-directory: _csw/src/fmt
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/fmt: install debug"
+      - name: "fmt: install debug"
         shell: bash
         working-directory: _csw/src/fmt
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/fmt: install release"
+      - name: "fmt: install release"
         shell: bash
         working-directory: _csw/src/fmt
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/fmt: test debug"
+      - name: "fmt: test debug"
         shell: bash
         working-directory: _csw/src/fmt
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/fmt: test release"
+      - name: "fmt: test release"
         shell: bash
         working-directory: _csw/src/fmt
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/fmt-eigen: configure"
+      - name: "fmt-eigen: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/fmt-eigen
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/fmt-eigen: configure release"
+      - name: "fmt-eigen: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/fmt-eigen
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/fmt-eigen: build release"
+      - name: "fmt-eigen: build release"
         shell: bash
         working-directory: _csw/src/fmt-eigen
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/fmt-eigen: install release"
+      - name: "fmt-eigen: install release"
         shell: bash
         working-directory: _csw/src/fmt-eigen
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/fmt-eigen: test release"
+      - name: "fmt-eigen: test release"
         shell: bash
         working-directory: _csw/src/fmt-eigen
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/zstd: configure"
+      - name: "zstd: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/zstd
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/zstd: configure debug"
+      - name: "zstd: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/zstd
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/zstd: configure release"
+      - name: "zstd: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/zstd
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/zstd: build debug"
+      - name: "zstd: build debug"
         shell: bash
         working-directory: _csw/src/zstd
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/zstd: build release"
+      - name: "zstd: build release"
         shell: bash
         working-directory: _csw/src/zstd
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/zstd: install debug"
+      - name: "zstd: install debug"
         shell: bash
         working-directory: _csw/src/zstd
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/zstd: install release"
+      - name: "zstd: install release"
         shell: bash
         working-directory: _csw/src/zstd
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/zstd: test debug"
+      - name: "zstd: test debug"
         shell: bash
         working-directory: _csw/src/zstd
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/zstd: test release"
+      - name: "zstd: test release"
         shell: bash
         working-directory: _csw/src/zstd
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/cpptrace: configure"
+      - name: "cpptrace: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/cpptrace: configure debug"
+      - name: "cpptrace: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/cpptrace: configure release"
+      - name: "cpptrace: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/cpptrace: build debug"
+      - name: "cpptrace: build debug"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/cpptrace: build release"
+      - name: "cpptrace: build release"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/cpptrace: install debug"
+      - name: "cpptrace: install debug"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/cpptrace: install release"
+      - name: "cpptrace: install release"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/cpptrace: test debug"
+      - name: "cpptrace: test debug"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/cpptrace: test release"
+      - name: "cpptrace: test release"
         shell: bash
         working-directory: _csw/src/cpptrace
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/magic_enum: configure"
+      - name: "magic_enum: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/magic_enum: configure debug"
+      - name: "magic_enum: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/magic_enum: configure release"
+      - name: "magic_enum: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/magic_enum: build debug"
+      - name: "magic_enum: build debug"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/magic_enum: build release"
+      - name: "magic_enum: build release"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/magic_enum: install debug"
+      - name: "magic_enum: install debug"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/magic_enum: install release"
+      - name: "magic_enum: install release"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/magic_enum: test debug"
+      - name: "magic_enum: test debug"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/magic_enum: test release"
+      - name: "magic_enum: test release"
         shell: bash
         working-directory: _csw/src/magic_enum
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/libassert: configure"
+      - name: "libassert: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/libassert
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/libassert: configure debug"
+      - name: "libassert: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/libassert
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/libassert: configure release"
+      - name: "libassert: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/libassert
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/libassert: build debug"
+      - name: "libassert: build debug"
         shell: bash
         working-directory: _csw/src/libassert
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/libassert: build release"
+      - name: "libassert: build release"
         shell: bash
         working-directory: _csw/src/libassert
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/libassert: install debug"
+      - name: "libassert: install debug"
         shell: bash
         working-directory: _csw/src/libassert
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/libassert: install release"
+      - name: "libassert: install release"
         shell: bash
         working-directory: _csw/src/libassert
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/libassert: test debug"
+      - name: "libassert: test debug"
         shell: bash
         working-directory: _csw/src/libassert
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/libassert: test release"
+      - name: "libassert: test release"
         shell: bash
         working-directory: _csw/src/libassert
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/Catch2: configure"
+      - name: "Catch2: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/Catch2: configure debug"
+      - name: "Catch2: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/Catch2: configure release"
+      - name: "Catch2: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/Catch2: build debug"
+      - name: "Catch2: build debug"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/Catch2: build release"
+      - name: "Catch2: build release"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/Catch2: install debug"
+      - name: "Catch2: install debug"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/Catch2: install release"
+      - name: "Catch2: install release"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/Catch2: test debug"
+      - name: "Catch2: test debug"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/Catch2: test release"
+      - name: "Catch2: test release"
         shell: bash
         working-directory: _csw/src/Catch2
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/NamedType: configure"
+      - name: "NamedType: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/NamedType
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/NamedType: configure release"
+      - name: "NamedType: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/NamedType
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/NamedType: build release"
+      - name: "NamedType: build release"
         shell: bash
         working-directory: _csw/src/NamedType
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/NamedType: install release"
+      - name: "NamedType: install release"
         shell: bash
         working-directory: _csw/src/NamedType
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/NamedType: test release"
+      - name: "NamedType: test release"
         shell: bash
         working-directory: _csw/src/NamedType
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/tl-expected: configure"
+      - name: "tl-expected: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/tl-expected
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/tl-expected: configure release"
+      - name: "tl-expected: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/tl-expected
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/tl-expected: build release"
+      - name: "tl-expected: build release"
         shell: bash
         working-directory: _csw/src/tl-expected
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/tl-expected: install release"
+      - name: "tl-expected: install release"
         shell: bash
         working-directory: _csw/src/tl-expected
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/tl-expected: test release"
+      - name: "tl-expected: test release"
         shell: bash
         working-directory: _csw/src/tl-expected
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/nlohmann_json: configure"
+      - name: "nlohmann_json: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/nlohmann_json
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/nlohmann_json: configure release"
+      - name: "nlohmann_json: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/nlohmann_json
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/nlohmann_json: build release"
+      - name: "nlohmann_json: build release"
         shell: bash
         working-directory: _csw/src/nlohmann_json
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/nlohmann_json: install release"
+      - name: "nlohmann_json: install release"
         shell: bash
         working-directory: _csw/src/nlohmann_json
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/nlohmann_json: test release"
+      - name: "nlohmann_json: test release"
         shell: bash
         working-directory: _csw/src/nlohmann_json
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/tomlplusplus: configure"
+      - name: "tomlplusplus: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/tomlplusplus
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/tomlplusplus: configure release"
+      - name: "tomlplusplus: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/tomlplusplus
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/tomlplusplus: build release"
+      - name: "tomlplusplus: build release"
         shell: bash
         working-directory: _csw/src/tomlplusplus
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/tomlplusplus: install release"
+      - name: "tomlplusplus: install release"
         shell: bash
         working-directory: _csw/src/tomlplusplus
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/tomlplusplus: test release"
+      - name: "tomlplusplus: test release"
         shell: bash
         working-directory: _csw/src/tomlplusplus
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/CLI11: configure"
+      - name: "CLI11: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/CLI11
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/CLI11: configure release"
+      - name: "CLI11: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/CLI11
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/CLI11: build release"
+      - name: "CLI11: build release"
         shell: bash
         working-directory: _csw/src/CLI11
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/CLI11: install release"
+      - name: "CLI11: install release"
         shell: bash
         working-directory: _csw/src/CLI11
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/CLI11: test release"
+      - name: "CLI11: test release"
         shell: bash
         working-directory: _csw/src/CLI11
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/concurrentqueue: configure"
+      - name: "concurrentqueue: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/concurrentqueue
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/concurrentqueue: configure release"
+      - name: "concurrentqueue: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/concurrentqueue
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/concurrentqueue: build release"
+      - name: "concurrentqueue: build release"
         shell: bash
         working-directory: _csw/src/concurrentqueue
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/concurrentqueue: install release"
+      - name: "concurrentqueue: install release"
         shell: bash
         working-directory: _csw/src/concurrentqueue
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/concurrentqueue: test release"
+      - name: "concurrentqueue: test release"
         shell: bash
         working-directory: _csw/src/concurrentqueue
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/unordered_dense: configure"
+      - name: "unordered_dense: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/unordered_dense
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/unordered_dense: configure release"
+      - name: "unordered_dense: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/unordered_dense
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/unordered_dense: build release"
+      - name: "unordered_dense: build release"
         shell: bash
         working-directory: _csw/src/unordered_dense
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/unordered_dense: install release"
+      - name: "unordered_dense: install release"
         shell: bash
         working-directory: _csw/src/unordered_dense
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/unordered_dense: test release"
+      - name: "unordered_dense: test release"
         shell: bash
         working-directory: _csw/src/unordered_dense
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/nanobench: configure"
+      - name: "nanobench: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/nanobench
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/nanobench: configure release"
+      - name: "nanobench: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/nanobench
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/nanobench: build release"
+      - name: "nanobench: build release"
         shell: bash
         working-directory: _csw/src/nanobench
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/nanobench: install release"
+      - name: "nanobench: install release"
         shell: bash
         working-directory: _csw/src/nanobench
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/nanobench: test release"
+      - name: "nanobench: test release"
         shell: bash
         working-directory: _csw/src/nanobench
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/spdlog: configure"
+      - name: "spdlog: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/spdlog: configure debug"
+      - name: "spdlog: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/spdlog: configure release"
+      - name: "spdlog: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/spdlog: build debug"
+      - name: "spdlog: build debug"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/spdlog: build release"
+      - name: "spdlog: build release"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/spdlog: install debug"
+      - name: "spdlog: install debug"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/spdlog: install release"
+      - name: "spdlog: install release"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/spdlog: test debug"
+      - name: "spdlog: test debug"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/spdlog: test release"
+      - name: "spdlog: test release"
         shell: bash
         working-directory: _csw/src/spdlog
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/tracy: configure"
+      - name: "tracy: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/tracy
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/tracy: configure debug"
+      - name: "tracy: configure debug (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/tracy
         run: "cmake --preset ${{ matrix.variant }}-debug"
-      - name: "build/tracy: configure release"
+      - name: "tracy: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/tracy
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/tracy: build debug"
+      - name: "tracy: build debug"
         shell: bash
         working-directory: _csw/src/tracy
         run: "cmake --build --preset build-${{ matrix.variant }}-debug"
-      - name: "build/tracy: build release"
+      - name: "tracy: build release"
         shell: bash
         working-directory: _csw/src/tracy
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/tracy: install debug"
+      - name: "tracy: install debug"
         shell: bash
         working-directory: _csw/src/tracy
         run: "cmake --build --preset install-${{ matrix.variant }}-debug"
-      - name: "build/tracy: install release"
+      - name: "tracy: install release"
         shell: bash
         working-directory: _csw/src/tracy
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/tracy: test debug"
+      - name: "tracy: test debug"
         shell: bash
         working-directory: _csw/src/tracy
         run: "ctest --preset test-${{ matrix.variant }}-debug"
-      - name: "build/tracy: test release"
+      - name: "tracy: test release"
         shell: bash
         working-directory: _csw/src/tracy
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/nanobind: configure"
+      - name: "nanobind: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/nanobind
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/nanobind: configure release"
+      - name: "nanobind: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/nanobind
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/nanobind: build release"
+      - name: "nanobind: build release"
         shell: bash
         working-directory: _csw/src/nanobind
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/nanobind: install release"
+      - name: "nanobind: install release"
         shell: bash
         working-directory: _csw/src/nanobind
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/nanobind: test release"
+      - name: "nanobind: test release"
         shell: bash
         working-directory: _csw/src/nanobind
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/stb: configure"
+      - name: "stb: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/stb
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/stb: configure release"
+      - name: "stb: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/stb
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/stb: build release"
+      - name: "stb: build release"
         shell: bash
         working-directory: _csw/src/stb
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/stb: install release"
+      - name: "stb: install release"
         shell: bash
         working-directory: _csw/src/stb
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/stb: test release"
+      - name: "stb: test release"
         shell: bash
         working-directory: _csw/src/stb
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: "build/bitsery: configure"
+      - name: "bitsery: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/bitsery
         run: "cmake --preset ${{ matrix.variant }}"
-      - name: "build/bitsery: configure release"
+      - name: "bitsery: configure release (single-config)"
         if: "${{ !matrix.multi_config }}"
         shell: bash
         working-directory: _csw/src/bitsery
         run: "cmake --preset ${{ matrix.variant }}-release"
-      - name: "build/bitsery: build release"
+      - name: "bitsery: build release"
         shell: bash
         working-directory: _csw/src/bitsery
         run: "cmake --build --preset build-${{ matrix.variant }}-release"
-      - name: "build/bitsery: install release"
+      - name: "bitsery: install release"
         shell: bash
         working-directory: _csw/src/bitsery
         run: "cmake --build --preset install-${{ matrix.variant }}-release"
-      - name: "build/bitsery: test release"
+      - name: "bitsery: test release"
         shell: bash
         working-directory: _csw/src/bitsery
         run: "ctest --preset test-${{ matrix.variant }}-release"
-      - name: Python for csorchestrator
+      - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-      - name: csorchestrator
+      - name: Install csorchestrator (next)
         shell: bash
         run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@next'"
-      - name: package/eigen3
+      - name: Package eigen3 (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo eigen3 --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/eigen3 --out _csw/release/${{ matrix.variant }}/eigen3"
-      - name: package/fmt
+      - name: Package fmt
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo fmt --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/fmt --out _csw/release/${{ matrix.variant }}/fmt"
-      - name: package/fmt-eigen
+      - name: Package fmt-eigen (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo fmt-eigen --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/fmt-eigen --out _csw/release/${{ matrix.variant }}/fmt-eigen"
-      - name: package/zstd
+      - name: Package zstd
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo zstd --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/zstd --out _csw/release/${{ matrix.variant }}/zstd"
-      - name: package/cpptrace
+      - name: Package cpptrace
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo cpptrace --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/cpptrace --out _csw/release/${{ matrix.variant }}/cpptrace"
-      - name: package/magic_enum
+      - name: Package magic_enum (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo magic_enum --part '${{ matrix.headers }}' --configurations debug release --install _csw/install/${{ matrix.variant }}/magic_enum --out _csw/release/${{ matrix.variant }}/magic_enum"
-      - name: package/libassert
+      - name: Package libassert
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo libassert --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/libassert --out _csw/release/${{ matrix.variant }}/libassert"
-      - name: package/Catch2
+      - name: Package Catch2
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo Catch2 --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/Catch2 --out _csw/release/${{ matrix.variant }}/Catch2"
-      - name: package/NamedType
+      - name: Package NamedType (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo NamedType --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/NamedType --out _csw/release/${{ matrix.variant }}/NamedType"
-      - name: package/tl-expected
+      - name: Package tl-expected (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo tl-expected --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/tl-expected --out _csw/release/${{ matrix.variant }}/tl-expected"
-      - name: package/nlohmann_json
+      - name: Package nlohmann_json (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo nlohmann_json --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nlohmann_json --out _csw/release/${{ matrix.variant }}/nlohmann_json"
-      - name: package/tomlplusplus
+      - name: Package tomlplusplus (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo tomlplusplus --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/tomlplusplus --out _csw/release/${{ matrix.variant }}/tomlplusplus"
-      - name: package/CLI11
+      - name: Package CLI11 (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo CLI11 --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/CLI11 --out _csw/release/${{ matrix.variant }}/CLI11"
-      - name: package/concurrentqueue
+      - name: Package concurrentqueue (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo concurrentqueue --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/concurrentqueue --out _csw/release/${{ matrix.variant }}/concurrentqueue"
-      - name: package/unordered_dense
+      - name: Package unordered_dense (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo unordered_dense --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/unordered_dense --out _csw/release/${{ matrix.variant }}/unordered_dense"
-      - name: package/nanobench
+      - name: Package nanobench (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo nanobench --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nanobench --out _csw/release/${{ matrix.variant }}/nanobench"
-      - name: package/spdlog
+      - name: Package spdlog
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo spdlog --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/spdlog --out _csw/release/${{ matrix.variant }}/spdlog"
-      - name: package/tracy
+      - name: Package tracy
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo tracy --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/tracy --out _csw/release/${{ matrix.variant }}/tracy"
-      - name: package/nanobind
+      - name: Package nanobind (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo nanobind --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nanobind --out _csw/release/${{ matrix.variant }}/nanobind"
-      - name: package/stb
+      - name: Package stb (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo stb --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/stb --out _csw/release/${{ matrix.variant }}/stb"
-      - name: package/bitsery
+      - name: Package bitsery (headers)
         if: "${{ matrix.headers }}"
         shell: bash
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo bitsery --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/bitsery --out _csw/release/${{ matrix.variant }}/bitsery"
-      - name: release-manifest
-        if: "${{ matrix.headers }}"
+      - name: Write variant manifest
         shell: bash
-        run: "csorchestrator-ci record --where github --project third_party_base_libs --version 0.2.0 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --packages eigen3 fmt fmt-eigen zstd cpptrace magic_enum libassert Catch2 NamedType tl-expected nlohmann_json tomlplusplus CLI11 concurrentqueue unordered_dense nanobench spdlog tracy nanobind stb bitsery --cscmake v1.4.0-rc3 --source csCMake v1.4.0-rc3 _csw/src/csCMake --source eigen3 feature/csorchestrator-1.0 _csw/src/eigen3 --source fmt feature/csorchestrator-1.0 _csw/src/fmt --source fmt-eigen feature/csorchestrator-1.0 _csw/src/fmt-eigen --source zstd feature/csorchestrator-1.0 _csw/src/zstd --source cpptrace feature/csorchestrator-1.0 _csw/src/cpptrace --source magic_enum feature/csorchestrator-1.0 _csw/src/magic_enum --source libassert feature/csorchestrator-1.0 _csw/src/libassert --source Catch2 feature/csorchestrator-1.0 _csw/src/Catch2 --source NamedType feature/csorchestrator-1.0 _csw/src/NamedType --source tl-expected feature/csorchestrator-1.0 _csw/src/tl-expected --source nlohmann_json feature/csorchestrator-1.0 _csw/src/nlohmann_json --source tomlplusplus feature/csorchestrator-1.0 _csw/src/tomlplusplus --source CLI11 feature/csorchestrator-1.0 _csw/src/CLI11 --source concurrentqueue feature/csorchestrator-1.0 _csw/src/concurrentqueue --source unordered_dense feature/csorchestrator-1.0 _csw/src/unordered_dense --source nanobench feature/csorchestrator-1.0 _csw/src/nanobench --source spdlog feature/csorchestrator-1.0 _csw/src/spdlog --source tracy feature/csorchestrator-1.0 _csw/src/tracy --source nanobind feature/csorchestrator-1.0 _csw/src/nanobind --source stb feature/csorchestrator-1.0 _csw/src/stb --source bitsery feature/csorchestrator-1.0 _csw/src/bitsery"
-      - name: release-manifest
-        if: "${{ !matrix.headers }}"
-        shell: bash
-        run: "csorchestrator-ci record --where github --project third_party_base_libs --version 0.2.0 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --packages fmt zstd cpptrace libassert Catch2 spdlog tracy --cscmake v1.4.0-rc3 --source csCMake v1.4.0-rc3 _csw/src/csCMake --source eigen3 feature/csorchestrator-1.0 _csw/src/eigen3 --source fmt feature/csorchestrator-1.0 _csw/src/fmt --source fmt-eigen feature/csorchestrator-1.0 _csw/src/fmt-eigen --source zstd feature/csorchestrator-1.0 _csw/src/zstd --source cpptrace feature/csorchestrator-1.0 _csw/src/cpptrace --source magic_enum feature/csorchestrator-1.0 _csw/src/magic_enum --source libassert feature/csorchestrator-1.0 _csw/src/libassert --source Catch2 feature/csorchestrator-1.0 _csw/src/Catch2 --source NamedType feature/csorchestrator-1.0 _csw/src/NamedType --source tl-expected feature/csorchestrator-1.0 _csw/src/tl-expected --source nlohmann_json feature/csorchestrator-1.0 _csw/src/nlohmann_json --source tomlplusplus feature/csorchestrator-1.0 _csw/src/tomlplusplus --source CLI11 feature/csorchestrator-1.0 _csw/src/CLI11 --source concurrentqueue feature/csorchestrator-1.0 _csw/src/concurrentqueue --source unordered_dense feature/csorchestrator-1.0 _csw/src/unordered_dense --source nanobench feature/csorchestrator-1.0 _csw/src/nanobench --source spdlog feature/csorchestrator-1.0 _csw/src/spdlog --source tracy feature/csorchestrator-1.0 _csw/src/tracy --source nanobind feature/csorchestrator-1.0 _csw/src/nanobind --source stb feature/csorchestrator-1.0 _csw/src/stb --source bitsery feature/csorchestrator-1.0 _csw/src/bitsery"
-      - name: "upload ${{ matrix.variant }}"
+        run: "csorchestrator-ci record --where github --project third_party_base_libs --version 0.2.0 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --cscmake v1.4.0-rc3 --source csCMake v1.4.0-rc3 _csw/src/csCMake --source eigen3 feature/csorchestrator-1.0 _csw/src/eigen3 --source fmt feature/csorchestrator-1.0 _csw/src/fmt --source fmt-eigen feature/csorchestrator-1.0 _csw/src/fmt-eigen --source zstd feature/csorchestrator-1.0 _csw/src/zstd --source cpptrace feature/csorchestrator-1.0 _csw/src/cpptrace --source magic_enum feature/csorchestrator-1.0 _csw/src/magic_enum --source libassert feature/csorchestrator-1.0 _csw/src/libassert --source Catch2 feature/csorchestrator-1.0 _csw/src/Catch2 --source NamedType feature/csorchestrator-1.0 _csw/src/NamedType --source tl-expected feature/csorchestrator-1.0 _csw/src/tl-expected --source nlohmann_json feature/csorchestrator-1.0 _csw/src/nlohmann_json --source tomlplusplus feature/csorchestrator-1.0 _csw/src/tomlplusplus --source CLI11 feature/csorchestrator-1.0 _csw/src/CLI11 --source concurrentqueue feature/csorchestrator-1.0 _csw/src/concurrentqueue --source unordered_dense feature/csorchestrator-1.0 _csw/src/unordered_dense --source nanobench feature/csorchestrator-1.0 _csw/src/nanobench --source spdlog feature/csorchestrator-1.0 _csw/src/spdlog --source tracy feature/csorchestrator-1.0 _csw/src/tracy --source nanobind feature/csorchestrator-1.0 _csw/src/nanobind --source stb feature/csorchestrator-1.0 _csw/src/stb --source bitsery feature/csorchestrator-1.0 _csw/src/bitsery"
+      - name: "Upload artifact ${{ matrix.variant }}"
         uses: actions/upload-artifact@v7
         with:
           name: "${{ matrix.variant }}"
@@ -931,22 +926,23 @@ jobs:
           overwrite: true
           retention-days: "7"
   release:
+    name: Assemble release
     needs:
       - build
     runs-on: ubuntu-latest
     steps:
-      - name: Python for csorchestrator
+      - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-      - name: csorchestrator
+      - name: Install csorchestrator (next)
         shell: bash
         run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@next'"
-      - name: "the variants' parts"
+      - name: Download artifacts of all variants
         uses: actions/download-artifact@v8
         with:
           path: _csw/release
-      - name: release
+      - name: Assemble release 0.2.0 (check and merge)
         shell: bash
         env:
           EXPECTED: |
@@ -1007,7 +1003,7 @@ jobs:
               }
             }
         run: "csorchestrator-ci release --where github --parts _csw/release --out _csw/release/third_party_base_libs-0.2.0 --expected \"$EXPECTED\""
-      - name: upload third_party_base_libs-0.2.0
+      - name: Upload artifact third_party_base_libs-0.2.0
         uses: actions/upload-artifact@v7
         with:
           name: third_party_base_libs-0.2.0
