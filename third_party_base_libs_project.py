@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """third_party_base_libs on csorchestrator 1.0 (branch ``feature/csorchestrator-1.0``): the third-party base libraries
 built for every platform: checked out, built and released (in the workspace's ``release/``; on GitHub an
-artifact of the workflow's run).
+artifact of the workflow's run, and the GitHub release of the version's tag when that tag is pushed).
 
     csorchestrator --recipe third_party_base_libs_project.py describe
     csorchestrator --recipe third_party_base_libs_project.py generate github
