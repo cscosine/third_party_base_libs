@@ -20,8 +20,10 @@ p.repo("spdlog", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(fmt).publ
 headers("NamedType")  # header-only: built in release, published as its headers
 ```
 
-csCMake is a repository checked out in `csCMake/` (`folder=cscmake.FOLDER`), not built. The variants are
-`_variants()`. The release (archives, manifest, GitHub release) is not part of this branch yet.
+csCMake is a repository as the others, checked out in `<workspace>/src/csCMake`, not built. The variants are
+csorchestrator's default ones (`cscmake.default_variants()`). Every published library is in the release (its archive,
+the manifest), made in the workspace's `release/`; on GitHub an artifact of the workflow's run. The profiles are the
+standard ones (`checkout`, `checkout-build`, `build`, `release`), `all` runs everything.
 
 ## Dependencies
 
@@ -39,7 +41,7 @@ pre-commit run --all-files                                                      
 
 1. A library: its line in `create_recipe()`, with its configurations (`CsCMake(RELEASE)` for a header-only one,
    `CsCMake(DEBUG, RELEASE)` for a compiled one), its package (`publish()`, `publish(Package.HEADERS)`) and what it
-   `depends_on` (the libraries of this recipe its CMake package finds). A mistake (a dependency not built, a cycle) is
+   `depends_on` (the libraries of this recipe its CMake package finds; `use=Use.TEST`: for its tests only). A mistake (a dependency not built, a cycle) is
    an error before the run.
 2. Regenerate the workflow (`generate github`); review `git diff .github/workflows/third_party_base_libs.yml`.
 3. Update [`README.md`](../../../README.md): the included-libraries table, the dependency graph, the build matrix.
@@ -47,8 +49,8 @@ pre-commit run --all-files                                                      
 
 ## Local runs
 
-A full local run builds every library in every variant of the recipe, most of which this host cannot run: run what
-the host can (a profile keeping its variants, `describe -p <profile>` first), or rely on the workflow.
+`csorchestrator --recipe third_party_base_libs_project.py run` (`-p <profile>`; `describe` first) runs the variants of
+this host only; the others are the workflow's.
 
 ## Common mistakes
 

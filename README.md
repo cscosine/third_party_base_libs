@@ -95,8 +95,8 @@ With this setup:
   project API.
 - The cross-platform CI workflow ([`.github/workflows/third_party_base_libs.yml`](.github/workflows/third_party_base_libs.yml))
   is generated from it.
-- This branch (`feature/csorchestrator-1.0`) checks out and builds; the release (archives, manifest, GitHub release)
-  comes with csorchestrator's release store.
+- This branch (`feature/csorchestrator-1.0`) checks out, builds and makes the release (archives, manifest), on GitHub
+  an artifact of the workflow's run; a GitHub release comes with csorchestrator's release on a tag.
 
 ---
 
@@ -117,13 +117,17 @@ fmt = p.repo("fmt", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
 p.repo("spdlog", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(fmt).publish()
 ```
 
-1. **Checkouts**: csCMake (the tag of the recipe) into `<workspace>/csCMake`, where the libraries' presets find it
+1. **Checkouts**: csCMake (the tag of the recipe) into `<workspace>/src/csCMake`, where the libraries' presets find it
    (csCMake's `src` layout), and every library into `<workspace>/src/<name>` (the last commit of its ref).
 2. **Builds**, in every variant of the matrix, each library after the ones it depends on: configure (once for a
    multi-config generator), then build, install and test each configuration (`RELEASE`, or `DEBUG` and `RELEASE`),
    phase by phase, into `<workspace>/build/<variant>/<name>` and `<workspace>/install/<variant>/<name>`.
+3. **Release**: in every variant, a package of each library (a header-only one once per system) and the variant's
+   record, into `<workspace>/release/<variant>`; then all merged into `<workspace>/release/<project>-<version>`, the
+   manifest and the archives.
 
-The workspace is `_csw/` locally; the job's folder on GitHub. One job of the workflow per variant (a matrix).
+The workspace is `_csw/`, locally and on GitHub. One job of the workflow per variant (a matrix), then the `release` job,
+which merges their packages.
 
 ### Included Libraries
 
@@ -248,7 +252,7 @@ graph TD
 **Notes:**
 
 - **Leaf / foundation libraries** (every library outside the "Dependent libraries" group, `cpptrace` apart: it links `zstd`) have no dependencies on any of the other libraries in this recipe.
-- **`csCMake` is intentionally not in the graph**: it is build *tooling* used by the `csCMake`-based repos (`fmt-eigen`) at **configure time** via their `cs_*` macros — it is checked out in `<workspace>/csCMake`, not built, and it is **not** a runtime / install-time dependency of any installed library.
+- **`csCMake` is intentionally not in the graph**: it is build *tooling* used by the `csCMake`-based repos (`fmt-eigen`) at **configure time** via their `cs_*` macros — it is checked out in `<workspace>/src/csCMake`, not built, and it is **not** a runtime / install-time dependency of any installed library.
 - **`magic_enum` is not an actual dependency of `libassert` in this build.** It is only an *optional, compile-time enhancement* (better enum printing in assertion diagnostics) guarded by `LIBASSERT_USE_MAGIC_ENUM` in `src/libassert/include/libassert/stringification.hpp` (in the workspace). That macro is only enabled when libassert's tests are built, which is **off** here — the installed `libassert-config.cmake` wraps it in `if(OFF)` and `libassert-targets.cmake` links only `cpptrace::cpptrace`. `cpptrace` itself has **no** reference to `magic_enum` anywhere in its source tree or installed config.
 - `cpptrace` builds `libdwarf` (pinned, `FetchContent` at configure: the network is needed at configure) on the `zstd` package of this recipe and installs it, static, in its package; libdwarf links the **zlib of the system**: the consumers of cpptrace / libassert need `zlib1g-dev` on Linux (macOS: the system zlib; Windows: no libdwarf, `dbghelp`). The other system libraries of the packages: `dl` (Linux). No Homebrew, no absolute paths.
 - Test-only copies inside upstream sources, not shipped: fmt `test/gtest`, magic_enum `test/3rdparty/doctest`.
@@ -258,8 +262,7 @@ graph TD
 
 ## Supported Build Matrix
 
-The variants of [`third_party_base_libs_project.py`](third_party_base_libs_project.py) (`_variants()`), each a
-GitHub-hosted runner:
+csorchestrator's default variants (`cscmake.default_variants()`), each a GitHub-hosted runner:
 
 | OS | Version | Architecture | Compiler | Generator |
 |---|---|---|---|---|
