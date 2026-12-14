@@ -4,12 +4,39 @@ name: third_party_base_libs
 on:
   push:
     tags:
-      - v0.2.0-rc1
+      - "v*"
   workflow_dispatch: {}
 permissions:
   contents: read
 jobs:
+  tag:
+    name: Check the tag
+    runs-on: ubuntu-latest
+    outputs:
+      kind: "${{ steps.check.outputs.kind }}"
+      version: "${{ steps.check.outputs.version }}"
+    steps:
+      - name: Check the tag
+        id: check
+        shell: bash
+        env:
+          FINAL: v0.2.0
+        run: |
+          kind=build
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            if [ "$GITHUB_REF_NAME" = "$FINAL" ]; then kind=final
+            elif [[ "${GITHUB_REF_NAME#"$FINAL"}" =~ ^-rc[1-9][0-9]*$ ]]; then kind=candidate
+            else
+              echo "::error::tag $GITHUB_REF_NAME: the project's version is ${FINAL#v}, its tags $FINAL-rc1, -rc2... and $FINAL"
+              exit 1
+            fi
+          fi
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
   build:
+    needs:
+      - tag
+    if: "needs.tag.outputs.kind != 'final'"
     name: "${{ matrix.variant }}"
     runs-on: "${{ matrix.runner }}"
     strategy:
@@ -842,83 +869,83 @@ jobs:
       - name: Package eigen3 (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo eigen3 --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/eigen3 --out _csw/release/${{ matrix.variant }}/eigen3"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo eigen3 --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/eigen3 --out _csw/release/${{ matrix.variant }}/eigen3"
       - name: Package fmt
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo fmt --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/fmt --out _csw/release/${{ matrix.variant }}/fmt"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo fmt --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/fmt --out _csw/release/${{ matrix.variant }}/fmt"
       - name: Package fmt-eigen (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo fmt-eigen --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/fmt-eigen --out _csw/release/${{ matrix.variant }}/fmt-eigen"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo fmt-eigen --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/fmt-eigen --out _csw/release/${{ matrix.variant }}/fmt-eigen"
       - name: Package zstd
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo zstd --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/zstd --out _csw/release/${{ matrix.variant }}/zstd"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo zstd --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/zstd --out _csw/release/${{ matrix.variant }}/zstd"
       - name: Package cpptrace
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo cpptrace --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/cpptrace --out _csw/release/${{ matrix.variant }}/cpptrace"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo cpptrace --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/cpptrace --out _csw/release/${{ matrix.variant }}/cpptrace"
       - name: Package magic_enum (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo magic_enum --part '${{ matrix.headers }}' --configurations debug release --install _csw/install/${{ matrix.variant }}/magic_enum --out _csw/release/${{ matrix.variant }}/magic_enum"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo magic_enum --part '${{ matrix.headers }}' --configurations debug release --install _csw/install/${{ matrix.variant }}/magic_enum --out _csw/release/${{ matrix.variant }}/magic_enum"
       - name: Package libassert
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo libassert --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/libassert --out _csw/release/${{ matrix.variant }}/libassert"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo libassert --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/libassert --out _csw/release/${{ matrix.variant }}/libassert"
       - name: Package Catch2
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo Catch2 --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/Catch2 --out _csw/release/${{ matrix.variant }}/Catch2"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo Catch2 --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/Catch2 --out _csw/release/${{ matrix.variant }}/Catch2"
       - name: Package NamedType (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo NamedType --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/NamedType --out _csw/release/${{ matrix.variant }}/NamedType"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo NamedType --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/NamedType --out _csw/release/${{ matrix.variant }}/NamedType"
       - name: Package tl-expected (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo tl-expected --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/tl-expected --out _csw/release/${{ matrix.variant }}/tl-expected"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo tl-expected --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/tl-expected --out _csw/release/${{ matrix.variant }}/tl-expected"
       - name: Package nlohmann_json (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo nlohmann_json --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nlohmann_json --out _csw/release/${{ matrix.variant }}/nlohmann_json"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo nlohmann_json --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nlohmann_json --out _csw/release/${{ matrix.variant }}/nlohmann_json"
       - name: Package tomlplusplus (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo tomlplusplus --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/tomlplusplus --out _csw/release/${{ matrix.variant }}/tomlplusplus"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo tomlplusplus --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/tomlplusplus --out _csw/release/${{ matrix.variant }}/tomlplusplus"
       - name: Package CLI11 (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo CLI11 --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/CLI11 --out _csw/release/${{ matrix.variant }}/CLI11"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo CLI11 --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/CLI11 --out _csw/release/${{ matrix.variant }}/CLI11"
       - name: Package concurrentqueue (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo concurrentqueue --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/concurrentqueue --out _csw/release/${{ matrix.variant }}/concurrentqueue"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo concurrentqueue --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/concurrentqueue --out _csw/release/${{ matrix.variant }}/concurrentqueue"
       - name: Package unordered_dense (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo unordered_dense --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/unordered_dense --out _csw/release/${{ matrix.variant }}/unordered_dense"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo unordered_dense --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/unordered_dense --out _csw/release/${{ matrix.variant }}/unordered_dense"
       - name: Package nanobench (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo nanobench --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nanobench --out _csw/release/${{ matrix.variant }}/nanobench"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo nanobench --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nanobench --out _csw/release/${{ matrix.variant }}/nanobench"
       - name: Package spdlog
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo spdlog --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/spdlog --out _csw/release/${{ matrix.variant }}/spdlog"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo spdlog --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/spdlog --out _csw/release/${{ matrix.variant }}/spdlog"
       - name: Package tracy
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo tracy --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/tracy --out _csw/release/${{ matrix.variant }}/tracy"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo tracy --part ${{ matrix.variant }} --configurations debug release --install _csw/install/${{ matrix.variant }}/tracy --out _csw/release/${{ matrix.variant }}/tracy"
       - name: Package nanobind (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo nanobind --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nanobind --out _csw/release/${{ matrix.variant }}/nanobind"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo nanobind --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/nanobind --out _csw/release/${{ matrix.variant }}/nanobind"
       - name: Package stb (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo stb --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/stb --out _csw/release/${{ matrix.variant }}/stb"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo stb --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/stb --out _csw/release/${{ matrix.variant }}/stb"
       - name: Package bitsery (headers)
         if: "${{ matrix.headers }}"
         shell: bash
-        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0-rc1 --repo bitsery --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/bitsery --out _csw/release/${{ matrix.variant }}/bitsery"
+        run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo bitsery --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/bitsery --out _csw/release/${{ matrix.variant }}/bitsery"
       - name: Write variant manifest
         shell: bash
-        run: "csorchestrator-ci record --where github --project third_party_base_libs --version 0.2.0-rc1 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --cscmake v1.4.0-rc3 --source csCMake v1.4.0-rc3 _csw/src/csCMake --source eigen3 feature/csorchestrator-1.0 _csw/src/eigen3 --source fmt feature/csorchestrator-1.0 _csw/src/fmt --source fmt-eigen feature/csorchestrator-1.0 _csw/src/fmt-eigen --source zstd feature/csorchestrator-1.0 _csw/src/zstd --source cpptrace feature/csorchestrator-1.0 _csw/src/cpptrace --source magic_enum feature/csorchestrator-1.0 _csw/src/magic_enum --source libassert feature/csorchestrator-1.0 _csw/src/libassert --source Catch2 feature/csorchestrator-1.0 _csw/src/Catch2 --source NamedType feature/csorchestrator-1.0 _csw/src/NamedType --source tl-expected feature/csorchestrator-1.0 _csw/src/tl-expected --source nlohmann_json feature/csorchestrator-1.0 _csw/src/nlohmann_json --source tomlplusplus feature/csorchestrator-1.0 _csw/src/tomlplusplus --source CLI11 feature/csorchestrator-1.0 _csw/src/CLI11 --source concurrentqueue feature/csorchestrator-1.0 _csw/src/concurrentqueue --source unordered_dense feature/csorchestrator-1.0 _csw/src/unordered_dense --source nanobench feature/csorchestrator-1.0 _csw/src/nanobench --source spdlog feature/csorchestrator-1.0 _csw/src/spdlog --source tracy feature/csorchestrator-1.0 _csw/src/tracy --source nanobind feature/csorchestrator-1.0 _csw/src/nanobind --source stb feature/csorchestrator-1.0 _csw/src/stb --source bitsery feature/csorchestrator-1.0 _csw/src/bitsery"
+        run: "csorchestrator-ci record --where github --project third_party_base_libs --version 0.2.0 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --deploy _csw/deploy/${{ matrix.variant }} --cscmake v1.4.0-rc3 --source csCMake v1.4.0-rc3 _csw/src/csCMake --source eigen3 feature/csorchestrator-1.0 _csw/src/eigen3 --source fmt feature/csorchestrator-1.0 _csw/src/fmt --source fmt-eigen feature/csorchestrator-1.0 _csw/src/fmt-eigen --source zstd feature/csorchestrator-1.0 _csw/src/zstd --source cpptrace feature/csorchestrator-1.0 _csw/src/cpptrace --source magic_enum feature/csorchestrator-1.0 _csw/src/magic_enum --source libassert feature/csorchestrator-1.0 _csw/src/libassert --source Catch2 feature/csorchestrator-1.0 _csw/src/Catch2 --source NamedType feature/csorchestrator-1.0 _csw/src/NamedType --source tl-expected feature/csorchestrator-1.0 _csw/src/tl-expected --source nlohmann_json feature/csorchestrator-1.0 _csw/src/nlohmann_json --source tomlplusplus feature/csorchestrator-1.0 _csw/src/tomlplusplus --source CLI11 feature/csorchestrator-1.0 _csw/src/CLI11 --source concurrentqueue feature/csorchestrator-1.0 _csw/src/concurrentqueue --source unordered_dense feature/csorchestrator-1.0 _csw/src/unordered_dense --source nanobench feature/csorchestrator-1.0 _csw/src/nanobench --source spdlog feature/csorchestrator-1.0 _csw/src/spdlog --source tracy feature/csorchestrator-1.0 _csw/src/tracy --source nanobind feature/csorchestrator-1.0 _csw/src/nanobind --source stb feature/csorchestrator-1.0 _csw/src/stb --source bitsery feature/csorchestrator-1.0 _csw/src/bitsery"
       - name: "Upload artifact ${{ matrix.variant }}"
         uses: actions/upload-artifact@v7
         with:
@@ -945,13 +972,13 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: _csw/release
-      - name: Assemble release 0.2.0-rc1 (check and merge)
+      - name: Assemble release 0.2.0 (check and merge)
         shell: bash
         env:
           EXPECTED: |
             {
               "project": "third_party_base_libs",
-              "version": "0.2.0-rc1",
+              "version": "0.2.0",
               "providers": {},
               "packages": {
                 "eigen3": {"kind": "headers", "depends": [], "uses": []},
@@ -1005,33 +1032,69 @@ jobs:
                 "macos": "csv1-macos-macos15-arm64-generic-appleclang-default-ninjamulticonfig"
               }
             }
-        run: "csorchestrator-ci release --where github --parts _csw/release --out _csw/release/third_party_base_libs-0.2.0-rc1 --expected \"$EXPECTED\""
-      - name: Upload artifact third_party_base_libs-0.2.0-rc1
+        run: "csorchestrator-ci release --where github --parts _csw/release --out _csw/release/third_party_base_libs-0.2.0 --expected \"$EXPECTED\""
+      - name: Upload artifact third_party_base_libs-0.2.0
         uses: actions/upload-artifact@v7
         with:
-          name: third_party_base_libs-0.2.0-rc1
-          path: _csw/release/third_party_base_libs-0.2.0-rc1
+          name: third_party_base_libs-0.2.0
+          path: _csw/release/third_party_base_libs-0.2.0
           if-no-files-found: error
           compression-level: "0"
           overwrite: true
   publish:
-    name: Publish GitHub release
+    name: Publish the release candidate
     needs:
+      - tag
       - build
       - release
-    if: "github.ref == 'refs/tags/v0.2.0-rc1'"
+    if: "needs.tag.outputs.kind == 'candidate'"
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Download artifact third_party_base_libs-0.2.0-rc1
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install csorchestrator (next)
+        shell: bash
+        run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@next'"
+      - name: Download artifact third_party_base_libs-0.2.0
         uses: actions/download-artifact@v8
         with:
-          name: third_party_base_libs-0.2.0-rc1
-          path: _csw/release/third_party_base_libs-0.2.0-rc1
-      - name: Publish release v0.2.0-rc1
+          name: third_party_base_libs-0.2.0
+          path: _csw/release/third_party_base_libs-0.2.0
+      - name: Name it as its tag
+        shell: bash
+        run: "csorchestrator-ci stamp --release _csw/release/third_party_base_libs-0.2.0 --version '${{ needs.tag.outputs.version }}' --out _csw/release/candidate"
+      - name: Publish the GitHub release
         shell: bash
         env:
           GH_TOKEN: "${{ github.token }}"
           GH_REPO: "${{ github.repository }}"
-        run: "gh release create v0.2.0-rc1 --verify-tag --title 'third_party_base_libs 0.2.0-rc1' --notes '' --prerelease _csw/release/third_party_base_libs-0.2.0-rc1/*"
+        run: "gh release create 'v${{ needs.tag.outputs.version }}' --verify-tag --title 'third_party_base_libs ${{ needs.tag.outputs.version }}' --notes '' --prerelease _csw/release/candidate/*"
+  promote:
+    name: Promote the release candidate
+    needs:
+      - tag
+    if: "needs.tag.outputs.kind == 'final'"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install csorchestrator (next)
+        shell: bash
+        run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@next'"
+      - name: Promote the last release candidate
+        shell: bash
+        run: "csorchestrator-ci promote --project third_party_base_libs --version 0.2.0 --repository '${{ github.server_url }}/${{ github.repository }}' --out _csw/release/third_party_base_libs-0.2.0"
+      - name: Publish the GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          GH_REPO: "${{ github.repository }}"
+        run: "gh release create v0.2.0 --verify-tag --title 'third_party_base_libs 0.2.0' --notes '' _csw/release/third_party_base_libs-0.2.0/*"

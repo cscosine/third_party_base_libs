@@ -81,7 +81,7 @@ repos:
         # the venv's csorchestrator (./setup.sh); --check fails when the file was out of date (now rewritten)
         entry: csorchestrator --recipe third_party_base_libs_project.py generate github --check
         language: system
-        files: ^(third_party_base_libs_project\.py|\.github/workflows/third_party_base_libs\.yml)$
+        files: ^(third_party_base_libs_project\.py|pyproject\.toml|\.github/workflows/third_party_base_libs\.yml)$
         pass_filenames: false
   # --- project: end ---
 

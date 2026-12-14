@@ -96,8 +96,9 @@ With this setup:
 - The cross-platform CI workflow ([`.github/workflows/third_party_base_libs.yml`](.github/workflows/third_party_base_libs.yml))
   is generated from it.
 - This branch (`feature/csorchestrator-1.0`) checks out, builds and makes the release (archives, manifest), on GitHub
-  an artifact of the workflow's run. Pushing the tag of the version in `pyproject.toml` (`v0.2.0-rc1`) publishes it as
-  the GitHub release of that tag.
+  an artifact of the workflow's run. The version is the one of `pyproject.toml`, the final one (`0.2.0`): the tag
+  `v0.2.0-rc1` builds and publishes a pre-release, `v0.2.0` on the same commit publishes the files of the last candidate
+  as the final release, nothing built again.
 
 ---
 

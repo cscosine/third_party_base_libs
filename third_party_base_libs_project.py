@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """third_party_base_libs on csorchestrator 1.0 (branch ``feature/csorchestrator-1.0``): the third-party base libraries
 built for every platform: checked out, built and released (in the workspace's ``release/``; on GitHub an
-artifact of the workflow's run, and the GitHub release of the version's tag when that tag is pushed).
+artifact of the workflow's run, and a GitHub release when a tag of the version is pushed).
 
     csorchestrator --recipe third_party_base_libs_project.py describe
     csorchestrator --recipe third_party_base_libs_project.py generate github
@@ -19,7 +19,7 @@ from csorchestrator.toolbox.cscmake import DEBUG, RELEASE, CsCMake
 
 GIT = "https://github.com/cscosine"
 VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
-"""The version of the release: the project's (``pyproject.toml``)."""
+"""The version of the release, the final one: the project's (``pyproject.toml``)."""
 CSCMAKE_REF = "v1.4.0-rc3"
 """The first csCMake with csCMake in ``<workspace>/src/csCMake`` (its ``src`` layout)."""
 BRANCH = "feature/csorchestrator-1.0"
