@@ -10,7 +10,7 @@ artifact of the workflow's run, and a GitHub release when a tag of the version i
 import tomllib
 from pathlib import Path
 
-from csorchestrator.api import DEBUG, RELEASE, CsCMake, Package, Project, Recipe, Use, cscmake
+from csorchestrator.api import DEBUG, RELEASE, CsCMake, Package, Project, Recipe, Triggers, Use, cscmake
 
 GIT = "https://github.com/cscosine"
 VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
@@ -48,4 +48,5 @@ def create_recipe() -> Recipe:
     p.repo("tracy", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
     for name in ("nanobind", "stb", "bitsery"):
         headers(name)
-    return p.recipe()
+    # Monday 01:15 CET: the first of the build train
+    return p.recipe(triggers=Triggers(branches=("main",), schedule="15 0 * * 1"))

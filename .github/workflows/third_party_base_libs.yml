@@ -3,8 +3,12 @@
 name: third_party_base_libs
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
+  schedule:
+    - cron: "15 0 * * 1"
   workflow_dispatch: {}
 permissions:
   contents: read
