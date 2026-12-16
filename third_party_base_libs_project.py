@@ -3,19 +3,14 @@
 built for every platform: checked out, built and released (in the workspace's ``release/``; on GitHub an
 artifact of the workflow's run, and a GitHub release when a tag of the version is pushed).
 
-    csorchestrator --recipe third_party_base_libs_project.py describe
-    csorchestrator --recipe third_party_base_libs_project.py generate github
+    csorchestrator describe
+    csorchestrator generate github
 """
 
 import tomllib
 from pathlib import Path
 
-from csorchestrator.api.project import Project, standard_profiles
-from csorchestrator.api.recipe import Recipe
-from csorchestrator.backends.github_workflow import FromGit
-from csorchestrator.domain.package import Package, Use
-from csorchestrator.toolbox import cscmake
-from csorchestrator.toolbox.cscmake import DEBUG, RELEASE, CsCMake
+from csorchestrator.api import DEBUG, RELEASE, CsCMake, Package, Project, Recipe, Use, cscmake
 
 GIT = "https://github.com/cscosine"
 VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
@@ -53,4 +48,4 @@ def create_recipe() -> Recipe:
     p.repo("tracy", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
     for name in ("nanobind", "stb", "bitsery"):
         headers(name)
-    return p.recipe(profiles=standard_profiles(), csorchestrator=FromGit("next"))
+    return p.recipe()
