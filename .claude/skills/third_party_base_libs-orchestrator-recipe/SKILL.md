@@ -1,7 +1,7 @@
 ---
 name: third_party_base_libs-orchestrator-recipe
 description: >-
-  Changes and checks the third_party_base_libs recipe (csorchestrator 1.0, its project
+  Changes and checks the third_party_base_libs recipe (csorchestrator's project
   API): adding or updating a library, its ref, configurations, package kind or
   dependencies, the build matrix; re-generating the GitHub Actions workflow; running
   the checks. Use when inspecting or updating the base-libraries build.
@@ -11,8 +11,8 @@ description: >-
 
 ## Overview
 
-[`third_party_base_libs_project.py`](../../../third_party_base_libs_project.py) is the recipe: csorchestrator 1.0's
-project API (`csorchestrator.api.project`). Each library is one line:
+[`third_party_base_libs_project.py`](../../../third_party_base_libs_project.py) is the recipe: csorchestrator's
+project API (`csorchestrator.api`). Each library is one line:
 
 ```python
 fmt = p.repo("fmt", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()

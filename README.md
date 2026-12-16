@@ -61,12 +61,11 @@ chooses among several. For the first time in a window, the tests and the debugge
 Building cross-platform third-party C/C++ libraries from source across multiple platforms (Linux, Windows and macOS) and architectures (`x64` and `arm64`) can be complex and error-prone. **third_party_base_libs** defines a declarative build and packaging recipe in Python using the `csorchestrator` framework.
 
 With this setup:
-- The libraries, how each is built and what depends on what are described in Python, with csorchestrator 1.0's
+- The libraries, how each is built and what depends on what are described in Python, with csorchestrator's
   project API.
 - The cross-platform CI workflow ([`.github/workflows/third_party_base_libs.yml`](.github/workflows/third_party_base_libs.yml))
   is generated from it.
-- This branch (`feature/csorchestrator-1.0`) checks out, builds and makes the release (archives, manifest), on GitHub
-  an artifact of the workflow's run. The version is the one of `pyproject.toml`, the final one (`0.2.0`): the tag
+- A run checks out, builds and makes the release (archives, manifest), on GitHub an artifact of the workflow's run. The version is the one of `pyproject.toml`, the final one (`0.2.0`): the tag
   `v0.2.0-rc1` builds and publishes a pre-release, `v0.2.0` on the same commit publishes the files of the last candidate
   as the final release, nothing built again.
 
@@ -104,8 +103,7 @@ which merges their packages.
 ### Included Libraries
 
 Each library is built from `cscosine/<repo>`, at the ref of [`third_party_base_libs_project.py`](third_party_base_libs_project.py)
-(on this branch: `feature/csorchestrator-1.0` of each, the csCMake presets on the `src` layout; a tag once a release
-of this project built it). Most are forks: `main` is an upstream release (stb: upstream
+(the `main` of each; the commits a release was built from are in its manifest). Most are forks: `main` is an upstream release (stb: upstream
 `master`, it has no releases) plus our commits, one per reason (the csCMake presets, tests offline or off, compiler
 fixes), listed in the fork's `cscosine/README.md`; tags `v<upstream>-cs.<n>`; syncing with a new upstream release: the
 `cs-fork-sync` skill. fmt-eigen and NamedType are copies of our own (upstream inactive) and stb a package of
@@ -269,7 +267,7 @@ of Ubuntu 26.04 (`ubuntu-26.04`, `ubuntu-26.04-arm`) are newer than the actionli
 
 ```
 third_party_base_libs/
-├── third_party_base_libs_project.py   # The recipe (csorchestrator 1.0 project API): libraries, builds, variants
+├── third_party_base_libs_project.py   # The recipe (csorchestrator's project API): libraries, builds, variants
 ├── .github/workflows/
 │   └── third_party_base_libs.yml      # [Generated] its GitHub workflow (a pre-commit hook keeps it current)
 ├── .claude/skills/
