@@ -118,151 +118,151 @@ jobs:
           ref: v1.4.0
           path: _csw/src/csCMake
           fetch-depth: "1"
-      - name: Checkout eigen3 (feature/csorchestrator-1.0)
+      - name: Checkout eigen3 (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/eigen3
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/eigen3
           fetch-depth: "1"
-      - name: Checkout fmt (feature/csorchestrator-1.0)
+      - name: Checkout fmt (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/fmt
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/fmt
           fetch-depth: "1"
-      - name: Checkout fmt-eigen (feature/csorchestrator-1.0)
+      - name: Checkout fmt-eigen (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/fmt-eigen
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/fmt-eigen
           fetch-depth: "1"
-      - name: Checkout zstd (feature/csorchestrator-1.0)
+      - name: Checkout zstd (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/zstd
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/zstd
           fetch-depth: "1"
-      - name: Checkout cpptrace (feature/csorchestrator-1.0)
+      - name: Checkout cpptrace (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/cpptrace
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/cpptrace
           fetch-depth: "1"
-      - name: Checkout magic_enum (feature/csorchestrator-1.0)
+      - name: Checkout magic_enum (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/magic_enum
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/magic_enum
           fetch-depth: "1"
-      - name: Checkout libassert (feature/csorchestrator-1.0)
+      - name: Checkout libassert (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/libassert
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/libassert
           fetch-depth: "1"
-      - name: Checkout Catch2 (feature/csorchestrator-1.0)
+      - name: Checkout Catch2 (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/Catch2
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/Catch2
           fetch-depth: "1"
-      - name: Checkout NamedType (feature/csorchestrator-1.0)
+      - name: Checkout NamedType (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/NamedType
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/NamedType
           fetch-depth: "1"
-      - name: Checkout tl-expected (feature/csorchestrator-1.0)
+      - name: Checkout tl-expected (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/tl-expected
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/tl-expected
           fetch-depth: "1"
-      - name: Checkout nlohmann_json (feature/csorchestrator-1.0)
+      - name: Checkout nlohmann_json (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/nlohmann_json
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/nlohmann_json
           fetch-depth: "1"
-      - name: Checkout tomlplusplus (feature/csorchestrator-1.0)
+      - name: Checkout tomlplusplus (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/tomlplusplus
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/tomlplusplus
           fetch-depth: "1"
-      - name: Checkout CLI11 (feature/csorchestrator-1.0)
+      - name: Checkout CLI11 (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/CLI11
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/CLI11
           fetch-depth: "1"
-      - name: Checkout concurrentqueue (feature/csorchestrator-1.0)
+      - name: Checkout concurrentqueue (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/concurrentqueue
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/concurrentqueue
           fetch-depth: "1"
-      - name: Checkout unordered_dense (feature/csorchestrator-1.0)
+      - name: Checkout unordered_dense (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/unordered_dense
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/unordered_dense
           fetch-depth: "1"
-      - name: Checkout nanobench (feature/csorchestrator-1.0)
+      - name: Checkout nanobench (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/nanobench
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/nanobench
           fetch-depth: "1"
-      - name: Checkout spdlog (feature/csorchestrator-1.0)
+      - name: Checkout spdlog (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/spdlog
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/spdlog
           fetch-depth: "1"
-      - name: Checkout tracy (feature/csorchestrator-1.0)
+      - name: Checkout tracy (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/tracy
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/tracy
           fetch-depth: "1"
-      - name: Checkout nanobind (feature/csorchestrator-1.0)
+      - name: Checkout nanobind (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/nanobind
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/nanobind
           fetch-depth: "1"
-      - name: Checkout stb (feature/csorchestrator-1.0)
+      - name: Checkout stb (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/stb
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/stb
           fetch-depth: "1"
-      - name: Checkout bitsery (feature/csorchestrator-1.0)
+      - name: Checkout bitsery (main)
         uses: actions/checkout@v6
         with:
           repository: cscosine/bitsery
-          ref: feature/csorchestrator-1.0
+          ref: main
           path: _csw/src/bitsery
           fetch-depth: "1"
       - name: "eigen3: configure (multi-config)"
@@ -949,7 +949,7 @@ jobs:
         run: "csorchestrator-ci package --project third_party_base_libs --version 0.2.0 --repo bitsery --part '${{ matrix.headers }}' --configurations release --install _csw/install/${{ matrix.variant }}/bitsery --out _csw/release/${{ matrix.variant }}/bitsery"
       - name: Write variant manifest
         shell: bash
-        run: "csorchestrator-ci record --where github --project third_party_base_libs --version 0.2.0 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --deploy _csw/deploy/${{ matrix.variant }} --cscmake v1.4.0 --source csCMake v1.4.0 _csw/src/csCMake --source eigen3 feature/csorchestrator-1.0 _csw/src/eigen3 --source fmt feature/csorchestrator-1.0 _csw/src/fmt --source fmt-eigen feature/csorchestrator-1.0 _csw/src/fmt-eigen --source zstd feature/csorchestrator-1.0 _csw/src/zstd --source cpptrace feature/csorchestrator-1.0 _csw/src/cpptrace --source magic_enum feature/csorchestrator-1.0 _csw/src/magic_enum --source libassert feature/csorchestrator-1.0 _csw/src/libassert --source Catch2 feature/csorchestrator-1.0 _csw/src/Catch2 --source NamedType feature/csorchestrator-1.0 _csw/src/NamedType --source tl-expected feature/csorchestrator-1.0 _csw/src/tl-expected --source nlohmann_json feature/csorchestrator-1.0 _csw/src/nlohmann_json --source tomlplusplus feature/csorchestrator-1.0 _csw/src/tomlplusplus --source CLI11 feature/csorchestrator-1.0 _csw/src/CLI11 --source concurrentqueue feature/csorchestrator-1.0 _csw/src/concurrentqueue --source unordered_dense feature/csorchestrator-1.0 _csw/src/unordered_dense --source nanobench feature/csorchestrator-1.0 _csw/src/nanobench --source spdlog feature/csorchestrator-1.0 _csw/src/spdlog --source tracy feature/csorchestrator-1.0 _csw/src/tracy --source nanobind feature/csorchestrator-1.0 _csw/src/nanobind --source stb feature/csorchestrator-1.0 _csw/src/stb --source bitsery feature/csorchestrator-1.0 _csw/src/bitsery"
+        run: "csorchestrator-ci record --where github --project third_party_base_libs --version 0.2.0 --variant ${{ matrix.variant }} --folder _csw/release/${{ matrix.variant }} --deploy _csw/deploy/${{ matrix.variant }} --cscmake v1.4.0 --source csCMake v1.4.0 _csw/src/csCMake --source eigen3 main _csw/src/eigen3 --source fmt main _csw/src/fmt --source fmt-eigen main _csw/src/fmt-eigen --source zstd main _csw/src/zstd --source cpptrace main _csw/src/cpptrace --source magic_enum main _csw/src/magic_enum --source libassert main _csw/src/libassert --source Catch2 main _csw/src/Catch2 --source NamedType main _csw/src/NamedType --source tl-expected main _csw/src/tl-expected --source nlohmann_json main _csw/src/nlohmann_json --source tomlplusplus main _csw/src/tomlplusplus --source CLI11 main _csw/src/CLI11 --source concurrentqueue main _csw/src/concurrentqueue --source unordered_dense main _csw/src/unordered_dense --source nanobench main _csw/src/nanobench --source spdlog main _csw/src/spdlog --source tracy main _csw/src/tracy --source nanobind main _csw/src/nanobind --source stb main _csw/src/stb --source bitsery main _csw/src/bitsery"
       - name: "Upload artifact ${{ matrix.variant }}"
         uses: actions/upload-artifact@v7
         with:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""third_party_base_libs on csorchestrator 1.0 (branch ``feature/csorchestrator-1.0``): the third-party base libraries
+"""The recipe of third_party_base_libs: the third-party base libraries
 built for every platform: checked out, built and released (in the workspace's ``release/``; on GitHub an
 artifact of the workflow's run, and a GitHub release when a tag of the version is pushed).
 
@@ -17,8 +17,8 @@ VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(enc
 """The version of the release, the final one: the project's (``pyproject.toml``)."""
 CSCMAKE_REF = "v1.4.0"
 """The first csCMake with csCMake in ``<workspace>/src/csCMake`` (its ``src`` layout)."""
-BRANCH = "feature/csorchestrator-1.0"
-"""The libraries on csCMake's ``src`` layout: a branch of each until the move to 1.0 is released, then their tags."""
+BRANCH = "main"
+"""Of every library: a release's manifest has the commits it was built from."""
 
 
 def create_recipe() -> Recipe:
