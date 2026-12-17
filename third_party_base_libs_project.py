@@ -34,6 +34,9 @@ def create_recipe() -> Recipe:
     p.repo("fmt-eigen", ref=BRANCH).build(CsCMake(RELEASE)).depends_on(eigen3, fmt).publish(Package.HEADERS)
     zstd = p.repo("zstd", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()
     cpptrace = p.repo("cpptrace", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(zstd).publish()
+    # its libdwarf reads compressed debug information only when zlib is there at its build, then its consumers need it
+    # too (macOS has it; no libdwarf on Windows)
+    cpptrace.system(apt=["zlib1g-dev"])
     p.repo("magic_enum", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish(Package.HEADERS)
     p.repo("libassert", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).depends_on(cpptrace).publish()
     catch2 = p.repo("Catch2", ref=BRANCH).build(CsCMake(DEBUG, RELEASE)).publish()

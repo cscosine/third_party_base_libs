@@ -50,40 +50,64 @@ jobs:
           - variant: csv1-linux-ubuntu22.04-x64-generic-gcc-default-ninjamulticonfig
             runner: ubuntu-22.04
             multi_config: true
+            system_packages: "true"
+            apt: zlib1g-dev
             headers: linux
           - variant: csv1-linux-ubuntu22.04-x64-generic-clang-default-ninjamulticonfig
             runner: ubuntu-22.04
             multi_config: true
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu22.04-arm64-generic-gcc-default-ninja
             runner: ubuntu-22.04-arm
             multi_config: false
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu22.04-arm64-generic-clang-default-ninja
             runner: ubuntu-22.04-arm
             multi_config: false
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu24.04-x64-generic-gcc-default-ninjamulticonfig
             runner: ubuntu-24.04
             multi_config: true
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu24.04-x64-generic-clang-default-ninjamulticonfig
             runner: ubuntu-24.04
             multi_config: true
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu24.04-arm64-generic-gcc-default-ninja
             runner: ubuntu-24.04-arm
             multi_config: false
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu24.04-arm64-generic-clang-default-ninja
             runner: ubuntu-24.04-arm
             multi_config: false
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu26.04-x64-generic-gcc-default-ninjamulticonfig
             runner: ubuntu-26.04
             multi_config: true
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu26.04-x64-generic-clang-default-ninjamulticonfig
             runner: ubuntu-26.04
             multi_config: true
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu26.04-arm64-generic-gcc-default-ninja
             runner: ubuntu-26.04-arm
             multi_config: false
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-linux-ubuntu26.04-arm64-generic-clang-default-ninja
             runner: ubuntu-26.04-arm
             multi_config: false
+            system_packages: "true"
+            apt: zlib1g-dev
           - variant: csv1-macos-macos15-arm64-generic-appleclang-default-ninjamulticonfig
             runner: macos-15
             multi_config: true
@@ -265,6 +289,19 @@ jobs:
           ref: main
           path: _csw/src/bitsery
           fetch-depth: "1"
+      - name: Set up Python
+        if: "${{ matrix.system_packages }}"
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install csorchestrator (v1.0.0)
+        if: "${{ matrix.system_packages }}"
+        shell: bash
+        run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@v1.0.0'"
+      - name: Install what the builds need of the system
+        if: "${{ matrix.system_packages }}"
+        shell: bash
+        run: "csorchestrator-ci system --variant ${{ matrix.variant }} --workspace _csw --apt ${{ matrix.apt }}"
       - name: "eigen3: configure (multi-config)"
         if: "${{ matrix.multi_config }}"
         shell: bash
@@ -864,10 +901,12 @@ jobs:
         working-directory: _csw/src/bitsery
         run: "ctest --preset test-${{ matrix.variant }}-release"
       - name: Set up Python
+        if: "${{ !matrix.system_packages }}"
         uses: actions/setup-python@v6
         with:
           python-version: "3.14"
       - name: Install csorchestrator (v1.0.0)
+        if: "${{ !matrix.system_packages }}"
         shell: bash
         run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@v1.0.0'"
       - name: Package eigen3 (headers)
@@ -989,7 +1028,7 @@ jobs:
                 "fmt": {"kind": "binaries", "depends": [], "uses": []},
                 "fmt-eigen": {"kind": "headers", "depends": ["eigen3", "fmt"], "uses": []},
                 "zstd": {"kind": "binaries", "depends": [], "uses": []},
-                "cpptrace": {"kind": "binaries", "depends": ["zstd"], "uses": []},
+                "cpptrace": {"kind": "binaries", "depends": ["zstd"], "uses": [], "system": [{"apt": ["zlib1g-dev"]}]},
                 "magic_enum": {"kind": "headers", "depends": [], "uses": []},
                 "libassert": {"kind": "binaries", "depends": ["cpptrace"], "uses": []},
                 "Catch2": {"kind": "binaries", "depends": [], "uses": []},
