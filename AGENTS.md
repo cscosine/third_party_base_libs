@@ -1,0 +1,36 @@
+# AGENTS.md
+
+<!-- cs-template:begin (this block is owned by cs-project-template: do not edit; the rest of the file is the project's) -->
+Entry point for coding agents (and people) working in third_party_base_libs. The rules of every cscosine repository are
+in [.claude/cscosine-rules.md](.claude/cscosine-rules.md): read them first. What is specific to this repository
+follows this block.
+
+Commands:
+
+- Setup: `./setup.sh` (Windows: `.\setup.ps1`), then `source .venv/bin/activate` (the pre-commit hooks run in it).
+- Checks: `pre-commit run --all-files`; tests: `pytest` (`--run-all`: every test, as CI).
+- Recipe, `third_party_base_libs_project.py`: `csorchestrator run` builds it here. Everything else: the skill `csorchestrator-usage`
+  (plugin `csorchestrator`) and <https://cscosine.github.io/csorchestrator/>.
+
+Who owns which file (template: [cs-project-template](https://github.com/cscosine/cs-project-template); change it
+there, then `copier update --defaults`; never edit its parts here):
+
+- Template: `setup.sh`, `setup.ps1`, `open-code.sh`, `open-code.ps1`, `conftest.py`, `.clang-format`,
+  `.vscode/`, `.github/` (the workflows: `checks.yml` only), `CLAUDE.md`, `.claude/cscosine-rules.md`, `.claude/settings.json`,
+  `LICENSE`.
+- Template and project: `pyproject.toml` (template tables between the `template` markers), `.pre-commit-config.yaml` (project hooks
+  between the `project: begin` / `project: end` markers), `.gitignore`, `.gitattributes` (project lines after
+  `--- project ---`), `README.md` and this file (the
+  `cs-template` block).
+- csorchestrator (generated, never edited): `.github/workflows/third_party_base_libs.yml` and
+  `.github/workflows/third_party_base_libs-retry.yml`.
+- The project: everything else.
+<!-- cs-template:end -->
+
+## third_party_base_libs
+
+Eigen, fmt, cpptrace, libassert, magic_enum, Catch2, ... built for every platform
+
+After a change of the recipe: `csorchestrator describe`, then `csorchestrator generate github` (a pre-commit hook checks
+it). The recipe and its workflow: the skill
+[third_party_base_libs-orchestrator-recipe](.claude/skills/third_party_base_libs-orchestrator-recipe/SKILL.md).
